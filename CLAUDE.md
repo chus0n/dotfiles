@@ -43,3 +43,10 @@ macOS 用の個人 dotfiles。やり取り・コミットメッセージは日�
 ## git-secrets
 
 コミット時に git-secrets のフック（pre-commit / commit-msg / prepare-commit-msg）が走る。パターンは `.gitconfig` に定義し、そのパターン定義行自体は `.gitallowed` で許可している。**`--no-verify` で回避しない**。誤検知なら `.gitallowed` に許可パターンを足す。
+
+## ops-health（Mac mini の常時接続まわりのヘルスチェック）
+
+- `bin/ops-health.sh` が pmset（スリープ無効・停電後の自動起動）、Rex の起動とログイン項目、Rex の Tailscale と HTTPS 証明書、`~/.claude` の symlink、Orca / herdr の hook の再登録を確認する。結果は PASS / FIXED / FAIL / SKIP の 1 行ずつ。
+- sudo やブラウザでの操作が必要なものは直さず、末尾に手順を出す。`--no-fix` で確認だけ。
+- `launchd/com.chus0n.ops-health.plist` を `~/Library/LaunchAgents/` に symlink し、`launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.chus0n.ops-health.plist` で登録。30 分ごとに実行し、ログは `~/Library/Logs/ops-health.log`。新しく FAIL が出たときだけ通知する。
+- チェックを足したら `OPS_HEALTH_CLAUDE_DIR` などの環境変数で偽のディレクトリを渡し、FAIL になる場合も確かめる。
