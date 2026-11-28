@@ -22,19 +22,68 @@ rex.bind("cmd+shift+a", "pane.view_activity")
 rex.bind("cmd+shift+c", "pane.copy_mode.enter")
 
 -- 開発用レイアウト: 左 60% に Claude、右上にシェル、右下にシェル
+local function dev_layout(cwd, label)
+  local shell = function(opts)
+    opts = opts or {}
+    opts.cwd = cwd
+    return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = opts }
+  end
+  rex.session.new_window{
+    window_label = label,
+    layout = rex.layout.horizontal(0.6,
+      shell({ initial_input = "claude\n" }),
+      rex.layout.vertical(0.5, shell(), shell())),
+  }
+end
+
 rex.action{
   name = "dev_layout",
   title = "Open Dev Layout (Claude + 2 shells)",
   keywords = "claude layout workspace",
   run = function(ctx, args)
-    local shell = function(opts)
-      return rex.layout.block{ flavor = "com.superlogical.terminal.shell", options = opts }
-    end
-    rex.session.new_window{
-      layout = rex.layout.horizontal(0.6,
-        shell({ initial_input = "claude\n" }),
-        rex.layout.vertical(0.5, shell(), shell())),
-    }
+    dev_layout(nil, nil)
   end,
 }
 rex.bind("cmd+shift+l", "dev_layout")
+
+-- プロジェクトを選んで開発用レイアウトを開く
+-- 候補: ~/src/<host>/<owner>/<repo> と ~/Documents/sandbox/* （更新が新しい順）
+rex.action{
+  name = "dev_layout_project",
+  title = "Open Dev Layout in Project…",
+  keywords = "claude layout workspace project directory repo",
+  args = { dir = "string?" },
+  run = function(ctx, args)
+    local home = os.getenv("HOME")
+    local dir = args.dir
+    if dir == nil then
+      local r = rex.exec({ "sh", "-c",
+        'ls -dt "$HOME"/src/*/*/*/ "$HOME"/Documents/sandbox/*/ 2>/dev/null' })
+      if r == nil or r.stdout == "" then return end
+      local items = {}
+      for line in r.stdout:gmatch("[^\n]+") do
+        local path = line:gsub("/$", "")
+        table.insert(items, {
+          id = path,
+          title = path:match("([^/]+)$"),
+          subtitle = path:gsub("^" .. home:gsub("%p", "%%%0"), "~"),
+          icon = "folder",
+        })
+      end
+      local picked = rex.ui.pick{
+        title = "Open dev layout in project",
+        placeholder = "Filter projects",
+        items = items,
+        allow_other = true,
+      }
+      if picked == nil then return end
+      if type(picked) == "table" then
+        dir = picked.text:gsub("^~", home)
+      else
+        dir = picked
+      end
+    end
+    dev_layout(dir, dir:match("([^/]+)/?$"))
+  end,
+}
+rex.bind("cmd+shift+o", "dev_layout_project")
