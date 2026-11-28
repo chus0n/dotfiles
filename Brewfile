@@ -39,8 +39,6 @@ brew "fish"
 brew "fzf"
 # GNU awk utility
 brew "gawk"
-# Interact with Google Gemini AI models from the command-line
-brew "gemini-cli"
 # GitHub command-line tool
 brew "gh"
 # Remote repository management made easy
@@ -145,6 +143,8 @@ brew "microsoft/apm/apm"
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
+# Terminal interface for Antigravity agents
+cask "antigravity-cli"
 # Application uninstaller
 cask "appcleaner"
 cask "arduino"
@@ -181,6 +181,8 @@ cask "ghostty"
 cask "github"
 # Web browser
 cask "google-chrome"
+# Grok Build CLI
+cask "grok-build"
 # Provides updates to various Microsoft products
 cask "microsoft-auto-update"
 # Office suite
