@@ -1,6 +1,9 @@
 {
   "permissions": {
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(~/.claude/skills/ask-ai/ask.sh:*)"
+    ]
   },
   "hooks": {
     "SessionStart": [
