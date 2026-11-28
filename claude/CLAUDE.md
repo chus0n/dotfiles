@@ -1,0 +1,16 @@
+# 全般
+- やり取り・コミットメッセージは日本語。
+
+# Git
+- 変更がひとまとまり完成するたびに、説明的なメッセージでコミットして push する（別の指示があればそちらに従う）。
+- push 後は `git status` で、タグを作った場合は `git ls-remote --tags origin` でもリモートに届いたことを確認する。
+- git-secrets は `init.templatedir` 経由で全リポジトリの commit 時に走る。`--no-verify` で回避しない。
+
+# 環境
+- sudo が必要なコマンドは `!` から実行できない（パスワードを入力できない）。必要なものを 1 つのコピペ可能なブロックにまとめ、各行に何をするかのコメントを付けて提示し、ユーザーが自分のターミナルで実行する。
+- `claude mcp add` で MCP サーバーを追加した後は、Claude Code を再起動しないと `/mcp` に出てこない。追加したらその旨を伝える。
+- ターミナルは Rex。Claude Code 関連の設定（`~/.claude/` の CLAUDE.md・settings.json など）は dotfiles リポジトリ `~/src/github.com/chus0n/dotfiles` で管理し、symlink で配置している。編集したら dotfiles 側でコミットして push する。
+
+# Obsidian
+- vault は `~/src/github.com/chus0n/obsidian`（git 管理）。構成やルールは vault 内の CLAUDE.md に従う。
+- 環境構築・設定変更をしたセッションの最後には、変更内容・理由・元に戻す方法を vault にメモとして残し、コミットして push する（ユーザーが不要と言った場合を除く）。

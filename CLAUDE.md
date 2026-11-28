@@ -16,8 +16,14 @@ macOS 用の個人 dotfiles。やり取り・コミットメッセージは日�
 | `~/.gitconfig` | `.gitconfig`（git-secrets のパターン定義を含む） |
 | `~/.gitignore` | `.gitignore`（グローバル gitignore を兼ねる） |
 | `~/Brewfile` | `Brewfile`（`brew bundle dump` で現在の環境から作ったもの） |
+| `~/.claude/CLAUDE.md` | `claude/CLAUDE.md`（Claude Code のユーザー共通指示） |
+| `~/.claude/settings.json` | `claude/settings.json`（ユーザー設定。hook は Rex の SessionStart のみ） |
+| `~/.claude/statusline-command.sh` | `claude/statusline-command.sh` |
+| `~/.claude/agents` | `claude/agents/`（ディレクトリごと） |
 
 新しい設定ファイルを管理下に入れるときは、リポジトリに移してから `ln -s` で元の場所に戻す。
+
+`claude/` はこのリポジトリ用の Claude 設定である `.claude/` とは別物。`~/.claude/` のうち履歴・キャッシュ・セッション・プラグインなどの自動生成物は管理しない。Claude Code やツールのインストーラが `settings.json` を書き換えたときに symlink が普通のファイルに置き換わることがあるので、`ls -l ~/.claude/settings.json` でたまに確認する。
 
 ## Neovim
 
