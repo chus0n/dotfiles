@@ -13,6 +13,7 @@ macOS 用の個人 dotfiles。やり取り・コミットメッセージは日�
 | `~/.zshrc` | `.zshrc`（zinit + starship） |
 | `~/.vimrc` | `.vimrc`（dein、補完は vim-lsp + clangd） |
 | `~/.config/nvim` | `.config/nvim/`（ディレクトリごと） |
+| `~/.config/mise` | `.config/mise/`（ディレクトリごと。グローバルのツールバージョン） |
 | `~/.gitconfig` | `.gitconfig`（git-secrets のパターン定義を含む） |
 | `~/.gitignore` | `.gitignore`（グローバル gitignore を兼ねる） |
 | `~/Brewfile` | `Brewfile`（`brew bundle dump` で現在の環境から作ったもの） |

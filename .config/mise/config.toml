@@ -1,0 +1,6 @@
+# mise のグローバル設定（asdf の ~/.tool-versions から移行）
+# プロジェクトごとの .tool-versions / mise.toml はそちらが優先される
+[tools]
+node = "lts"
+flutter = "3.13.9-stable"
+terraform = "1.8.5"

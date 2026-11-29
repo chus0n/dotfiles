@@ -25,21 +25,13 @@ if [ -x "$(which go)" ]; then
     export PATH="$GOBIN:$PATH"
 fi
 
-# for python (pyenv lazy load)
-export PATH="$HOME/.pyenv/bin:$PATH"
-pyenv() {
-    unset -f pyenv
-    if which pyenv > /dev/null; then eval "$(pyenv init -)"; fi
-}
-
 # latex
 export PATH=/Library/Tex/texbin:$PATH
 
 # ====================
-# asdf
+# mise（言語・ツールのバージョン管理。asdf から移行）
 # ====================
-source "$(brew --prefix asdf)/libexec/asdf.sh"
-fpath=(${ASDF_DIR}/completions $fpath)
+eval "$(mise activate zsh)"
 
 # ====================
 # Google Cloud SDK

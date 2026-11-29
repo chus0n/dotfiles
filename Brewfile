@@ -1,8 +1,6 @@
 tap "microsoft/apm", trusted: true
 # ARP scanning and fingerprinting tool
 brew "arp-scan"
-# Extendable version manager with support for Ruby, Node.js, Erlang & more
-brew "asdf"
 # Automatic configure script builder
 brew "autoconf"
 # Official Amazon AWS command-line interface
@@ -63,6 +61,8 @@ brew "lld"
 brew "llmfit"
 # Mac App Store command-line interface
 brew "mas"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Network Kanji code conversion Filter (NKF)
@@ -77,8 +77,6 @@ brew "pdfcpu"
 brew "pkgconf"
 # Cross-platform library for audio I/O
 brew "portaudio"
-# Python version management
-brew "pyenv"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Search tool like grep and The Silver Searcher
