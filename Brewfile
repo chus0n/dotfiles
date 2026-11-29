@@ -75,8 +75,6 @@ brew "nkf"
 brew "nmap"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
-# Perl compatible regular expressions library
-brew "pcre"
 # PDF processor written in Go
 brew "pdfcpu"
 # Package compiler and linker metadata toolkit
@@ -140,8 +138,6 @@ cask "chatwork"
 cask "claude"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# OpenAI's Codex desktop app for managing coding agents
-cask "codex-app"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
 # Voice and text chat software
