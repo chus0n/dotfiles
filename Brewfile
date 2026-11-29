@@ -9,8 +9,6 @@ brew "autoconf"
 brew "awscli"
 # Cryptography and SSL/TLS Toolkit
 brew "openssl@3"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Get/set bluetooth power and discoverable state
@@ -163,8 +161,6 @@ cask "grok-build"
 cask "microsoft-auto-update"
 # Office suite
 cask "microsoft-office"
-# Reverse proxy, secure introspectable tunnels to localhost
-cask "ngrok"
 # Digital design and prototyping platform
 cask "sketch"
 # Graphical client for Git version control
