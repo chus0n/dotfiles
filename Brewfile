@@ -79,8 +79,6 @@ brew "pkgconf"
 brew "portaudio"
 # Python version management
 brew "pyenv"
-# Python runtime required by gcloud-cli (keeps autoremove from deleting it)
-brew "python@3.13"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Search tool like grep and The Silver Searcher
