@@ -51,8 +51,6 @@ brew "grep"
 brew "herdr"
 # Configurable static site generator
 brew "hugo"
-# Manage your Java environment
-brew "jenv"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # XML security library
@@ -81,6 +79,8 @@ brew "pkgconf"
 brew "portaudio"
 # Python version management
 brew "pyenv"
+# Python runtime required by gcloud-cli (keeps autoremove from deleting it)
+brew "python@3.13"
 # Generic machine emulator and virtualizer
 brew "qemu"
 # Search tool like grep and The Silver Searcher
