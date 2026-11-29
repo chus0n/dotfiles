@@ -143,6 +143,8 @@ cask "google-chrome"
 cask "grok-bot"
 # Grok Build CLI
 cask "grok-build"
+# Software for Logitech devices
+cask "logi-options+"
 # Provides updates to various Microsoft products
 cask "microsoft-auto-update"
 # Office suite
