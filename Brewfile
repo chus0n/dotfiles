@@ -168,24 +168,15 @@ mas "GarageBand", id: 682658836
 mas "Goodnotes", id: 1444383602
 mas "GoPro Player", id: 1460836908
 mas "iMovie", id: 408981434
-# Keynote Creator Studio
 mas "Keynote", id: 361285480
-# Keynote (non-Creator Studio)
-mas "Keynote", id: 409183694
 mas "Kindle", id: 302584613
 mas "LINE", id: 539883307
 mas "Logic Pro", id: 1615087040
 mas "Magnet", id: 441258766
 mas "MainStage", id: 6746637089
 mas "Motion", id: 6746637149
-# Numbers Creator Studio
 mas "Numbers", id: 361304891
-# Numbers (non-Creator Studio)
-mas "Numbers", id: 409203825
-# Pages Creator Studio
 mas "Pages", id: 361309726
-# Pages (non-Creator Studio)
-mas "Pages", id: 409201541
 mas "Parallels Client", id: 600925318
 mas "Pixelmator Pro", id: 6746662575
 mas "Quiver", id: 866773894
