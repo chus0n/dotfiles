@@ -1,8 +1,4 @@
-tap "agrinman/tap"
 tap "microsoft/apm", trusted: true
-tap "osx-cross/avr"
-tap "stablyai/orca"
-tap "tinygo-org/tools"
 # ARP scanning and fingerprinting tool
 brew "arp-scan"
 # Extendable version manager with support for Ruby, Node.js, Erlang & more
@@ -23,8 +19,6 @@ brew "blueutil"
 brew "circleci"
 # Dependency manager for Cocoa projects
 brew "cocoapods"
-# Apjanke's fork of the classic cowsay project
-brew "cowsay"
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # Secure runtime for JavaScript and TypeScript
@@ -33,8 +27,6 @@ brew "deno"
 brew "ffmpeg"
 # Firebase command-line tools
 brew "firebase-cli"
-# User-friendly command-line shell for UNIX-like operating systems
-brew "fish"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GNU awk utility
@@ -47,6 +39,8 @@ brew "ghq"
 brew "git"
 # Prevents you from committing sensitive information to a git repo
 brew "git-secrets"
+# Render markdown on the CLI
+brew "glow"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
 # Framework for layout and rendering of i18n text
@@ -63,8 +57,6 @@ brew "hugo"
 brew "jenv"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
-# LHA implementation to decompress .lzh and .lzs archives
-brew "lhasa"
 # XML security library
 brew "libxmlsec1"
 # Next-gen compiler infrastructure
@@ -81,22 +73,16 @@ brew "neovim"
 brew "nkf"
 # Port scanning utility for large networks
 brew "nmap"
-# Development kit for the Java programming language
-brew "openjdk"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Perl compatible regular expressions library
 brew "pcre"
 # PDF processor written in Go
 brew "pdfcpu"
-# Simplistic interactive filtering tool
-brew "peco"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Cross-platform library for audio I/O
 brew "portaudio"
-# Implementation of Telnet and SSH
-brew "putty"
 # Python version management
 brew "pyenv"
 # Generic machine emulator and virtualizer
@@ -105,24 +91,16 @@ brew "qemu"
 brew "ripgrep"
 # Rust toolchain installer
 brew "rustup"
-# Terminal multiplexer with VT100/ANSI terminal emulation
-brew "screen"
-# Browser automation for testing purposes
-brew "selenium-server"
 # Smart session manager for the terminal
 brew "sesh"
 # Cross-shell prompt for astronauts
 brew "starship"
-# User interface to the TELNET protocol
-brew "telnet"
 # Terminal multiplexer
 brew "tmux"
 # CLI tool that moves files or folder to the trash
 brew "trash", link: true
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
-# Vi 'workalike' with many additional features
-brew "vim"
 # Pager/text based browser
 brew "w3m"
 # Internet file retriever
@@ -181,6 +159,8 @@ cask "ghostty"
 cask "github"
 # Web browser
 cask "google-chrome"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
 # Grok Build CLI
 cask "grok-build"
 # Provides updates to various Microsoft products
@@ -189,8 +169,6 @@ cask "microsoft-auto-update"
 cask "microsoft-office"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
-# IDE for orchestrating AI coding agents across terminals and worktrees
-cask "stablyai/orca/orca", trusted: true
 # Digital design and prototyping platform
 cask "sketch"
 # Graphical client for Git version control
