@@ -155,4 +155,40 @@ cask "utm"
 cask "visual-studio-code"
 # Multiplayer code editor
 cask "zed"
+mas "1Password for Safari", id: 1569813296
+mas "Affinity Designer", id: 824171161
+mas "Affinity Photo", id: 824183456
+mas "Affinity Publisher", id: 881418622
+mas "ApowerMirror", id: 1244625890
+mas "Be Focused Pro", id: 961632517
+mas "Compressor", id: 6746516157
+mas "CotEditor", id: 1024640650
+mas "Final Cut Pro", id: 1631624924
+mas "GarageBand", id: 682658836
+mas "Goodnotes", id: 1444383602
+mas "GoPro Player", id: 1460836908
+mas "iMovie", id: 408981434
+# Keynote Creator Studio
+mas "Keynote", id: 361285480
+# Keynote (non-Creator Studio)
+mas "Keynote", id: 409183694
+mas "Kindle", id: 302584613
+mas "LINE", id: 539883307
+mas "Logic Pro", id: 1615087040
+mas "Magnet", id: 441258766
+mas "MainStage", id: 6746637089
+mas "Motion", id: 6746637149
+# Numbers Creator Studio
+mas "Numbers", id: 361304891
+# Numbers (non-Creator Studio)
+mas "Numbers", id: 409203825
+# Pages Creator Studio
+mas "Pages", id: 361309726
+# Pages (non-Creator Studio)
+mas "Pages", id: 409201541
+mas "Parallels Client", id: 600925318
+mas "Pixelmator Pro", id: 6746662575
+mas "Quiver", id: 866773894
+mas "Slack", id: 803453959
+mas "Xcode", id: 497799835
 uv "graphifyy"
