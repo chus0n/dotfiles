@@ -117,8 +117,6 @@ cask "1password"
 cask "1password-cli"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
-# Application uninstaller
-cask "appcleaner"
 cask "arduino"
 # Integrated CAD, CAM, CAE, and PCB software
 cask "autodesk-fusion"
@@ -128,14 +126,10 @@ cask "bambu-studio"
 cask "basictex"
 # 3D creation suite
 cask "blender"
-# Group chat software
-cask "chatwork"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# Brings the power of Copilot coding agent directly to your terminal
-cask "copilot-cli"
 # Voice and text chat software
 cask "discord"
 # Turn your phone into a webcam
@@ -147,8 +141,6 @@ cask "font-hack-nerd-font"
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Desktop client for GitHub repositories
-cask "github"
 # Web browser
 cask "google-chrome"
 # AI teammates that work across your apps and tools
@@ -159,12 +151,6 @@ cask "grok-build"
 cask "microsoft-auto-update"
 # Office suite
 cask "microsoft-office"
-# Digital design and prototyping platform
-cask "sketch"
-# Graphical client for Git version control
-cask "sourcetree"
-# Native GUI tool for relational databases
-cask "tableplus"
 # Virtual machines UI using QEMU
 cask "utm"
 # Open-source code editor
