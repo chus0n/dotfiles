@@ -132,8 +132,6 @@ cask "claude"
 cask "codex"
 # Voice and text chat software
 cask "discord"
-# Turn your phone into a webcam
-cask "epoccam"
 # Web browser
 cask "firefox"
 cask "font-hack-nerd-font"
@@ -157,6 +155,4 @@ cask "utm"
 cask "visual-studio-code"
 # Multiplayer code editor
 cask "zed"
-# Video communication and virtual meeting platform
-cask "zoom"
 uv "graphifyy"
