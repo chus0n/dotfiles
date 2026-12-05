@@ -87,3 +87,25 @@ rex.action{
   end,
 }
 rex.bind("cmd+shift+o", "dev_layout_project")
+
+-- ペインのサイズ変更モード（Ctrl+Cmd+R で入り、Esc / Enter で抜ける）
+-- ※ cmd+r は既定で session.refresh なので避けている
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+cmd+r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/left", "pane.resize", { direction = "left" })
+rex.bind("resize/right", "pane.resize", { direction = "right" })
+rex.bind("resize/up", "pane.resize", { direction = "up" })
+rex.bind("resize/down", "pane.resize", { direction = "down" })
+rex.bind("resize/shift+left", "pane.resize", { direction = "left", amount = 15 })
+rex.bind("resize/shift+right", "pane.resize", { direction = "right", amount = 15 })
+rex.bind("resize/shift+up", "pane.resize", { direction = "up", amount = 15 })
+rex.bind("resize/shift+down", "pane.resize", { direction = "down", amount = 15 })
+rex.bind("resize/=", "pane.balance")
+rex.bind("resize/enter", "client.mode.exit")
+
+-- セッションの前後切り替え（shift+cmd+[ / ] は既定でタブ切り替えなので Ctrl+Cmd にする）
+rex.bind("ctrl+cmd+]", "session.next")
+rex.bind("ctrl+cmd+[", "session.previous")
+
+-- 再開ルール: 再起動後に復元した Claude Code では権限確認を元に戻す
+rex.set("resume.trust.claude.flags.--dangerously-skip-permissions", "drop")
