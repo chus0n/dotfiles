@@ -24,7 +24,7 @@ description: Codex・Grok・Antigravity（Gemini）など他の AI CLI に読み
    ~/.claude/skills/ask-ai/ask.sh <codex|grok|agy|all> <prompt-file> [作業ディレクトリ]
    ```
    作業ディレクトリを渡すと、各 AI がそこを読んで調べられる（書き込みはできない）。
-   終了コードは 0 = 全部成功、1 = どれかが失敗（失敗した AI の stderr の末尾も出力される）、2 = 使い方の誤り。
+   終了コードは 0 = 全部成功、1 = どれかが失敗（失敗した AI の stderr の末尾も出力される）、2 = 使い方の誤り。正常終了でも回答が空なら失敗として扱う（`all` の表示では exit 3）。
    `all` で一部が失敗しても、成功した AI の回答は使ってよい。失敗した AI と理由はユーザーに伝える。
 3. 回答をそのまま貼らず、Claude が検証して返す: 一致点・食い違い・Claude 自身の見解を分け、明らかな誤りは指摘する。どの AI の意見かは明記する。
 
@@ -50,4 +50,5 @@ description: Codex・Grok・Antigravity（Gemini）など他の AI CLI に読み
 - `ask.sh` を通さずに直接 CLI を呼ばない。読み取り専用の設定（codex `--sandbox read-only`、grok `--sandbox read-only --no-subagents --permission-mode plan`、agy `--mode plan --sandbox`）は `ask.sh` にまとめてある。実装を任せたい場合は、Rex のペインで TUI を起動する方法をユーザーに提案する。
 - 認証エラーが出たら、ユーザーに再ログインを頼む（`codex login`、`grok login`、`agy` を TTY で起動）。`!` からはブラウザ認証が通らないので、Rex のペインで実行してもらう。
 - 材料は必ずプロンプトファイルに含める（agy と grok は stdin を読まない）。agy はプロンプトを引数で渡すため約 900KB が上限。超える場合は材料を絞るか、作業ディレクトリを渡して AI 自身に読ませる。
-- agy の既定モードは headless でも確認なしにファイルを書き換えるので、`--mode plan` を外さない。
+- agy の既定モードは headless でも確認なしにファイルを書き換えるので、`--mode plan` を外さない。`--disable-slash-commands` も付けない（付けると `--mode plan` が無効になる）。
+- agy は headless ではシェルコマンドの実行が自動で拒否され、拒否されると何も出力せずに終わる。`ask.sh` は前置きでコマンドを使わないよう頼んでいるが、agy の回答が空で失敗したら、材料をプロンプト本文に多めに入れて再実行する。
