@@ -10,6 +10,11 @@ rex.bind("cmd+alt+left", "pane.focus.left")
 rex.bind("cmd+alt+right", "pane.focus.right")
 rex.bind("cmd+alt+up", "pane.focus.up")
 rex.bind("cmd+alt+down", "pane.focus.down")
+-- Vim 風（HHKB だと矢印キーに Fn が要るため）
+rex.bind("ctrl+cmd+h", "pane.focus.left")
+rex.bind("ctrl+cmd+j", "pane.focus.down")
+rex.bind("ctrl+cmd+k", "pane.focus.up")
+rex.bind("ctrl+cmd+l", "pane.focus.right")
 
 -- ペイン最大化トグル・分割を均等に
 rex.bind("cmd+shift+enter", "pane.zoom")
@@ -88,7 +93,7 @@ rex.action{
 }
 rex.bind("cmd+shift+o", "dev_layout_project")
 
--- ペインのサイズ変更モード（Ctrl+Cmd+R で入り、Esc / Enter で抜ける）
+-- ペインのサイズ変更モード（Ctrl+Cmd+R で入り、矢印か H/J/K/L で変更、Esc / Enter で抜ける）
 -- ※ cmd+r は既定で session.refresh なので避けている
 rex.mode("resize", { exclusive = true })
 rex.bind("ctrl+cmd+r", "client.mode.enter", { name = "resize" })
@@ -100,6 +105,11 @@ rex.bind("resize/shift+left", "pane.resize", { direction = "left", amount = 15 }
 rex.bind("resize/shift+right", "pane.resize", { direction = "right", amount = 15 })
 rex.bind("resize/shift+up", "pane.resize", { direction = "up", amount = 15 })
 rex.bind("resize/shift+down", "pane.resize", { direction = "down", amount = 15 })
+-- サイズ変更モードでも H/J/K/L（Shift で大きく）
+for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  rex.bind("resize/" .. key, "pane.resize", { direction = dir })
+  rex.bind("resize/shift+" .. key, "pane.resize", { direction = dir, amount = 15 })
+end
 rex.bind("resize/=", "pane.balance")
 rex.bind("resize/enter", "client.mode.exit")
 
