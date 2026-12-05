@@ -1,9 +1,9 @@
 {
   "permissions": {
-    "defaultMode": "auto",
     "allow": [
       "Bash(~/.claude/skills/ask-ai/ask.sh:*)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "hooks": {
     "SessionStart": [
@@ -24,7 +24,8 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "eli5@claude-community": true
+    "eli5@claude-community": true,
+    "mattpocock-skills@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "claude-community": {
