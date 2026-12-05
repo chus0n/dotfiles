@@ -13,6 +13,30 @@ vim.g.loaded_netrwPlugin = 1
 
 opt.number = true         -- カーソル行は絶対行番号
 opt.relativenumber = true -- それ以外の行は相対行番号
+-- 相対行番号は、ノーマルモードで操作しているウィンドウだけに出す
+-- 挿入モード・コマンド入力中（:100 など）・ほかのウィンドウに移ったときは絶対行番号に戻す
+local numbertoggle = vim.api.nvim_create_augroup('numbertoggle', { clear = true })
+vim.api.nvim_create_autocmd({ 'BufEnter', 'FocusGained', 'InsertLeave', 'WinEnter', 'CmdlineLeave' }, {
+  group = numbertoggle,
+  callback = function()
+    if vim.wo.number and vim.api.nvim_get_mode().mode ~= 'i' then vim.wo.relativenumber = true end
+  end,
+})
+vim.api.nvim_create_autocmd({ 'BufLeave', 'FocusLost', 'InsertEnter', 'WinLeave' }, {
+  group = numbertoggle,
+  callback = function()
+    if vim.wo.number then vim.wo.relativenumber = false end
+  end,
+})
+vim.api.nvim_create_autocmd('CmdlineEnter', {
+  group = numbertoggle,
+  callback = function()
+    if vim.wo.number then
+      vim.wo.relativenumber = false
+      vim.cmd.redraw()
+    end
+  end,
+})
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true

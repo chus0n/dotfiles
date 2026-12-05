@@ -1,6 +1,14 @@
 syntax enable
 set number          " カーソル行は絶対行番号
 set relativenumber  " それ以外の行は相対行番号
+" 相対行番号は、ノーマルモードで操作しているウィンドウだけに出す
+" 挿入モード・コマンド入力中（:100 など）・ほかのウィンドウに移ったときは絶対行番号に戻す
+augroup numbertoggle
+  autocmd!
+  autocmd BufEnter,FocusGained,InsertLeave,WinEnter,CmdlineLeave * if &l:number && mode() !=# 'i' | setlocal relativenumber | endif
+  autocmd BufLeave,FocusLost,InsertEnter,WinLeave * if &l:number | setlocal norelativenumber | endif
+  autocmd CmdlineEnter * if &l:number | setlocal norelativenumber | redraw | endif
+augroup END
 
 " Tab settings
 set tabstop=2
