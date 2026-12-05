@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # 他の AI CLI に読み取り専用で質問する。
-# 使い方: ask.sh <codex|grok|agy|all> <prompt-file> [cwd]
+# 使い方: ask.sh <codex|grok|agy|all|カンマ区切りの組み合わせ> <prompt-file> [cwd]
+#   all: codex と agy を並列で実行する。grok は利用ポリシー上グレーなので all に含めない。
+#        grok も含めるときは "codex,grok,agy" のように明示する
 #   prompt-file: 質問と材料（diff・ファイル内容など）をまとめたテキスト
 #   cwd: AI が参照してよい作業ディレクトリ（省略時はカレント）
 # 環境変数: ASK_AI_TIMEOUT（1 プロバイダあたりの秒数、既定 600）
@@ -10,12 +12,12 @@ set -euo pipefail
 # CDPATH があると cd が別のディレクトリへ移動し、パスを標準出力にも書いてしまう
 unset CDPATH
 
-PROVIDERS="codex grok agy"
+ALL_PROVIDERS="codex agy"
 # headless ではシェルコマンドの実行が自動で拒否され、拒否されると agy は何も出力せずに終わる。
 # そのため、コマンドを使わずにファイル読み取りか材料だけで答えるよう前置きで頼む
 AGY_PREFIX="これは相談への回答依頼です。実装計画や計画ファイルは作らず、回答本文だけをこのチャットに直接書いてください。この環境ではシェルコマンドを実行できません。コマンドは使わず、ファイルの読み取りか、以下に含まれる材料だけで答えてください。"
 
-usage() { echo "usage: ask.sh <codex|grok|agy|all> <prompt-file> [cwd]" >&2; exit 2; }
+usage() { echo "usage: ask.sh <codex|grok|agy|all|codex,grok,...> <prompt-file> [cwd]" >&2; exit 2; }
 
 [ $# -ge 2 ] && [ $# -le 3 ] || usage
 provider=$1
@@ -23,7 +25,17 @@ prompt_file=$2
 cwd=${3:-$PWD}
 limit=${ASK_AI_TIMEOUT:-600}
 
-case "$provider" in codex|grok|agy|all) ;; *) echo "unknown provider: $provider" >&2; usage ;; esac
+# 実行するプロバイダの一覧（空白区切り、重複なし）を作る
+if [ "$provider" = all ]; then
+  providers=$ALL_PROVIDERS
+else
+  providers=
+  for p in $(printf '%s' "$provider" | tr ',' ' '); do
+    case "$p" in codex|grok|agy) ;; *) echo "unknown provider: $p" >&2; usage ;; esac
+    case " $providers " in *" $p "*) ;; *) providers="${providers:+$providers }$p" ;; esac
+  done
+  [ -n "$providers" ] || usage
+fi
 # 先頭が 0 の値（"00" など）は timeout が 0 秒 = 無制限と解釈するので受け付けない
 case "$limit" in ''|*[!0-9]*|0*) echo "ASK_AI_TIMEOUT must be a positive integer without leading zeros: $limit" >&2; exit 2 ;; esac
 [ -f "$prompt_file" ] && [ -r "$prompt_file" ] || { echo "cannot read prompt file: $prompt_file" >&2; exit 2; }
@@ -53,7 +65,7 @@ agy_check_size() {
     return 2
   fi
 }
-if [ "$provider" = agy ]; then
+if [ "$providers" = agy ]; then
   agy_check_size || exit 2
 fi
 
@@ -139,13 +151,14 @@ run_capture() {
   echo "$rc" >"$tmp/$p.rc"
 }
 
-if [ "$provider" = all ]; then
-  for p in $PROVIDERS; do
+case "$providers" in *" "*) multi=1 ;; *) multi=0 ;; esac
+if [ "$multi" = 1 ]; then
+  for p in $providers; do
     run_capture "$p" &
   done
   wait || true
   status=0
-  for p in $PROVIDERS; do
+  for p in $providers; do
     rc=$(cat "$tmp/$p.rc" 2>/dev/null || echo missing)
     echo "===== $p (exit $rc) ====="
     cat "$tmp/$p.out" 2>/dev/null || true
@@ -159,11 +172,11 @@ if [ "$provider" = all ]; then
   exit "$status"
 fi
 
-run_capture "$provider"
-rc=$(cat "$tmp/$provider.rc")
-cat "$tmp/$provider.out"
+run_capture "$providers"
+rc=$(cat "$tmp/$providers.rc")
+cat "$tmp/$providers.out"
 if [ "$rc" != 0 ]; then
-  echo "--- $provider failed (exit $rc), stderr (last 20 lines) ---" >&2
-  tail -n 20 "$tmp/$provider.err" >&2 || true
+  echo "--- $providers failed (exit $rc), stderr (last 20 lines) ---" >&2
+  tail -n 20 "$tmp/$providers.err" >&2 || true
   exit 1
 fi
