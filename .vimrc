@@ -1,5 +1,6 @@
 syntax enable
-set number
+set number          " カーソル行は絶対行番号
+set relativenumber  " それ以外の行は相対行番号
 
 " Tab settings
 set tabstop=2

@@ -11,7 +11,8 @@ local opt = vim.opt
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
-opt.number = true
+opt.number = true         -- カーソル行は絶対行番号
+opt.relativenumber = true -- それ以外の行は相対行番号
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.expandtab = true
