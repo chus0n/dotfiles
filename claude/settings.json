@@ -57,5 +57,11 @@
       "**Personal repositories**: repos under ~/src/github.com/chus0n/ (GitHub user chus0n) are the user's own. chus0n/dotfiles is PUBLIC: never commit secrets, customer names or personal data there. Other chus0n repos are private unless shown otherwise.",
       "**Config work**: ~/Documents/sandbox/ops is a non-git scratch project for environment setup; changing files outside it (~/.claude/, dotfiles symlink targets) is expected, after inspecting existing contents."
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
   }
 }
