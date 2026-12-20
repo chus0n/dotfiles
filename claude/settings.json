@@ -62,6 +62,12 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
-    "failIfUnavailable": true
+    "failIfUnavailable": true,
+    "filesystem": {
+      "allowWrite": [
+        "~/src/github.com/chus0n/obsidian",
+        "~/src/github.com/chus0n/dotfiles"
+      ]
+    }
   }
 }
